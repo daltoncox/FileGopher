@@ -221,10 +221,9 @@ func setupRoutes(router *gin.Engine, serveDir string) {
 			return
 		}
 
-		// Force download by setting Content-Disposition header
+		// Force download with proper Content-Disposition header
 		filename := filepath.Base(absFullPath)
-		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s\"", filename))
-		c.File(absFullPath)
+		c.FileAttachment(absFullPath, filename)
 	})
 
 	// Serve embedded frontend static files

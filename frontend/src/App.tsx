@@ -71,12 +71,16 @@ export function App() {
       const newPath = currentPath ? `${currentPath}/${item.name}` : item.name;
       loadDirectory(newPath);
     } else {
-      // Download the file
       const downloadPath = currentPath
         ? `${currentPath}/${item.name}`
         : item.name;
       const downloadUrl = `/api/download/${downloadPath}`;
-      window.open(downloadUrl, "_blank");
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      a.download = item.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   };
 
